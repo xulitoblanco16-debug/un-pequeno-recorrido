@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8b9d0">
+<title>Un pequeño recorrido</title>
+<style>
+:root{--pink:#f6aeca;--deep:#a94d78;--ink:#713d5a;--cream:#fff8fb;--lav:#e8d8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,#fff 0,transparent 30%),linear-gradient(145deg,#ffe8f0,#f8c5dc 55%,#e8d9ff);overflow-x:hidden}
+main{width:min(100%,520px);min-height:100vh;margin:auto;padding:22px 18px 34px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.spark{position:fixed;opacity:.55;pointer-events:none;animation:float 5s ease-in-out infinite;font-size:22px}.s1{top:8%;left:8%}.s2{top:17%;right:9%;animation-delay:1s}.s3{bottom:12%;left:12%;animation-delay:2s}.s4{bottom:20%;right:8%;animation-delay:1.5s}
+@keyframes float{50%{transform:translateY(-13px) rotate(12deg)}}
+.panel{background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #a94d7824;border-radius:30px;padding:25px 21px;text-align:center;backdrop-filter:blur(8px)}
+.logo{font-size:50px;margin:0 0 4px}.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800;color:#bd7192}
+h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,42px);line-height:1.06;margin:8px 0 12px;color:#a34d77}
+p{line-height:1.55}.muted{color:#9a7186;font-size:14px}
+button{border:0;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:800;background:linear-gradient(110deg,#e987ad,#c77bd2);color:white;box-shadow:0 8px 18px #c77ba34a;cursor:pointer}
+button:active{transform:scale(.98)}button.secondary{background:#fff;color:#a34d77;border:1px solid #f2c6d8;box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.progress{display:flex;gap:6px;justify-content:center;margin:18px 0}.dot{width:25px;height:7px;border-radius:9px;background:#f3d4e1}.dot.done{background:#d77fa5}
+.game-icon{font-size:70px;margin:10px}.play-area{min-height:210px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:14px 4px}
+.heart{font-size:48px;border:0;background:transparent;box-shadow:none;padding:4px;animation:pulse 1.2s infinite}.heart:active{transform:scale(.8)}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.star{font-size:45px;border:0;background:transparent;box-shadow:none;padding:8px}
+.tile{width:68px;height:68px;border-radius:18px;background:#ffe3ef;color:#b35480;font-size:27px;box-shadow:none;border:1px solid #f4c4d8;padding:0}
+.tile.open{background:#fff;color:#b35480}
+.message{font-family:Georgia,serif;font-size:clamp(25px,6.5vw,34px);line-height:1.25;color:#a34d77;margin:18px 0}
+.small{font-size:12px;color:#a77c91}.hidden{display:none!important}
+.level-label{font-weight:800;color:#b35e85;font-size:13px}
+</style>
+</head>
+<body>
+<div class="spark s1">✦</div><div class="spark s2">♡</div><div class="spark s3">✧</div><div class="spark s4">♡</div>
+<main>
+<section class="panel" id="welcome">
+ <div class="logo">💗</div><div class="eyebrow">un juego pequeñito</div>
+ <h1>Un pequeño<br>recorrido</h1>
+ <p>Seis niveles sencillos. Seis pequeños mensajes que esperan ser descubiertos.</p>
+ <p class="muted">Juega a tu ritmo. No hay prisa. ✨</p>
+ <button id="start">Comenzar el recorrido</button>
+</section>
+<section class="panel hidden" id="game">
+ <div class="level-label" id="levelLabel">NIVEL 1 DE 6</div>
+ <div class="progress" id="progress"></div>
+ <h1 id="gameTitle">Un saludo</h1>
+ <p class="muted" id="instruction">Toca los tres corazones.</p>
+ <div class="play-area" id="playArea"></div>
+ <div class="small" id="counter"></div>
+ <div class="actions"><button class="secondary" id="back">Salir al inicio</button></div>
+</section>
+<section class="panel hidden" id="reveal">
+ <div class="logo" id="revealIcon">💌</div><div class="eyebrow">mensaje desbloqueado</div>
+ <h1 id="revealTitle">Un pequeño mensaje</h1>
+ <div class="message" id="message"></div>
+ <p class="muted" id="revealSub">Un nivel más cerca del final.</p>
+ <div class="actions"><button id="next">Continuar</button></div>
+</section>
+<section class="panel hidden" id="ending">
+ <div class="logo">🌷</div><div class="eyebrow">fin del recorrido</div>
+ <h1>Gracias por jugar</h1>
+ <div class="message">Te extraño mucho.</div>
+ <p class="muted">Hay cosas que el tiempo no borra tan fácilmente. ❤️</p>
+ <div class="actions"><button class="secondary" id="again">Volver a jugar</button></div>
+</section>
+</main>
+<script>
+const levels=[
+ {title:"Un saludo",instruction:"Toca los tres corazones para continuar.",message:"Hola Gley",type:"hearts"},
+ {title:"Una celebración",instruction:"Atrapa la estrella brillante.",message:"¡Feliz cumpleaños 23 y 24!",type:"star"},
+ {title:"Un logro",instruction:"Encuentra la estrella escondida entre las nubes.",message:"Felicidades por convertirte en la licenciada que tanto luchaste para serlo.",type:"find"},
+ {title:"Un sentimiento",instruction:"Recuerda el orden de los tres símbolos y repítelo.",message:"Estoy orgulloso de vos, chela.",type:"memory"},
+ {title:"Un cumplido",instruction:"Recoge los tres corazones.",message:"No te he visto en mucho tiempo, pero sé que siempre estás preciosa.",type:"collect"},
+ {title:"El último mensaje",instruction:"Toca la puerta para llegar al final.",message:"Te extraño mucho.",type:"door"}
+];
+let current=0,done=0,memorySeq=[],memoryInput=[],memoryShowing=false;
+const $=id=>document.getElementById(id);
+function show(id){["welcome","game","reveal","ending"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function progress(){ $("progress").innerHTML=levels.map((_,i)=>`<span class="dot ${i<current?"done":""}"></span>`).join("");}
+function start(){current=0;show("game");renderLevel()}
+$("start").onclick=start;$("back").onclick=()=>show("welcome");$("again").onclick=start;
+function renderLevel(){
+ const l=levels[current];$("levelLabel").textContent=`NIVEL ${current+1} DE 6`; $("gameTitle").textContent=l.title;
+ $("instruction").textContent=l.instruction;$("counter").textContent="";progress();
+ const area=$("playArea");area.innerHTML="";
+ if(l.type==="hearts"||l.type==="collect"){
+  let n=0;for(let i=0;i<3;i++){const b=document.createElement("button");b.className="heart";b.textContent="💗";b.onclick=()=>{b.disabled=true;b.style.opacity=".35";n++;$("counter").textContent=`${n} de 3`;if(n===3)unlock()};area.append(b)}
+ }else if(l.type==="star"){
+  const b=document.createElement("button");b.className="star";b.textContent="⭐";b.onclick=unlock;area.append(b);
+ }else if(l.type==="find"){
+  const symbols=["☁️","☁️","☁️","☁️","⭐","☁️"];symbols.sort(()=>Math.random()-.5);
+  symbols.forEach(s=>{const b=document.createElement("button");b.className="star";b.textContent=s;b.onclick=()=>{if(s==="⭐")unlock();else{b.disabled=true;b.style.opacity=".35";$("counter").textContent="¡Casi! Prueba con otra nube."}};area.append(b)});
+ }else if(l.type==="memory"){
+  memorySeq=[1,0,2];memoryInput=[];memoryShowing=true;
+  const labels=["💗","⭐","🌷"];let i=0;
+  $("counter").textContent="Observa la secuencia...";
+  const showNext=()=>{if(i>=memorySeq.length){memoryShowing=false;$("counter").textContent="Ahora repítela.";return}
+   const b=area.children[memorySeq[i]];b.classList.add("open");setTimeout(()=>b.classList.remove("open"),450);i++;setTimeout(showNext,700)};
+  labels.forEach((s,j)=>{const b=document.createElement("button");b.className="tile";b.textContent=s;b.onclick=()=>{if(memoryShowing)return;memoryInput.push(j);if(memoryInput.length===3){if(memoryInput.every((v,k)=>v===memorySeq[k]))unlock();else{memoryInput=[];$("counter").textContent="No pasa nada, inténtalo otra vez."}}};area.append(b)});
+  setTimeout(showNext,500);
+ }else if(l.type==="door"){
+  const b=document.createElement("button");b.className="star";b.textContent="🚪";b.onclick=unlock;area.append(b);
+ }
+}
+function unlock(){
+ const l=levels[current];$("revealIcon").textContent=current===5?"💗":"💌";
+ $("revealTitle").textContent=l.title;$("message").textContent=l.message;
+ $("revealSub").textContent=current===5?"Este era el último mensaje.":"Has desbloqueado un pequeño mensaje. ✨";
+ $("next").textContent=current===5?"Ver el final":"Siguiente nivel";
+ show("reveal");
+}
+$("next").onclick=()=>{if(current===5){show("ending")}else{current++;show("game");renderLevel()}};
+</script>
+</body></html>
